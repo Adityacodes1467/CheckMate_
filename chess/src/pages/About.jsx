@@ -10,8 +10,10 @@ const team = [
 
 const techStack = [
     { name: "React", text: "Components, props and state for the whole interface." },
-    { name: "React Router", text: "Separate pages (Home, Play, Rules, About) without page reloads." },
+    { name: "React Router", text: "Pages without reloads, a shared layout, nested Players routes and /players/:username." },
+    { name: "Lichess API", text: "Live leaderboards and player profiles on the Players page, loaded with fetch from the public REST API." },
     { name: "chess.js", text: "Rules engine that validates every move and detects check, checkmate and draws." },
+    { name: "Minimax AI", text: "Our own computer opponent: alpha-beta search with piece-square evaluation, running in a Web Worker." },
     { name: "Vite", text: "Fast development server and production build tool." },
     { name: "CSS Grid & Flexbox", text: "The 8×8 board layout and responsive page design." },
 ];
@@ -26,7 +28,8 @@ function About() {
                 <p>
                     CheckMate is a chess website made by a team of three CSE AIML students.
                     It began as a simple React chessboard and grew into a complete
-                    two-player chess game with every rule of chess built in.
+                    chess game with every rule built in, played against a friend or
+                    the computer.
                 </p>
             </header>
 
