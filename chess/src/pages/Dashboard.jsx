@@ -66,7 +66,7 @@ function Dashboard() {
     }
 
     updateProfile(formValues);
-    setSuccessMessage("Profile saved successfully. Your navbar has been updated too.");
+    setSuccessMessage("Profile saved successfully.");
   }
 
   function handleResetProfile() {
@@ -167,7 +167,7 @@ function Dashboard() {
             <h2 className="profile-card-name">{profile.displayName}</h2>
             <p className="profile-card-email">{profile.email || "No email saved yet"}</p>
             <p className="profile-context-note">
-              This profile is shared between the Dashboard and navigation bar and is saved in this browser.
+              This profile is shared through React Context and is saved in this browser.
             </p>
           </section>
 

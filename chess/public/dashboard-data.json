@@ -3,8 +3,8 @@
     {
       "id": "routes",
       "label": "Website routes",
-      "value": "6",
-      "detail": "Home, Play, Rules, About, Dashboard and Not Found"
+      "value": "9",
+      "detail": "Home, Play, Rules, About, Players, Player profile, Login, Dashboard and Not Found"
     },
     {
       "id": "engine",
@@ -15,14 +15,14 @@
     {
       "id": "state",
       "label": "State examples",
-      "value": "3",
-      "detail": "Local component state, Context API and Zustand"
+      "value": "4",
+      "detail": "Local component state, Context API, Redux Toolkit and Zustand"
     },
     {
       "id": "forms",
       "label": "Reusable forms",
-      "value": "1",
-      "detail": "A profile form with field-level validation and feedback"
+      "value": "3",
+      "detail": "Profile, login and player search forms, with validation and feedback"
     }
   ],
   "features": [
@@ -39,7 +39,7 @@
     {
       "id": "context",
       "title": "Shared player profile",
-      "description": "Context API shares the profile between the Dashboard and navigation bar."
+      "description": "Context API shares the profile with any component that needs it."
     },
     {
       "id": "zustand",
