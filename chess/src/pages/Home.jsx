@@ -8,7 +8,7 @@ const FILES = "abcdefgh";
 const features = [
     {
         title: "Only legal moves",
-        text: "A rules engine checks every move before it is played. Pawns can't jump, kings can't walk into check.",
+        text: "A rules engine checks every move before it is played. Click or drag a piece and markers show every square it can reach.",
     },
     {
         title: "Check, mate & stalemate",
@@ -19,8 +19,8 @@ const features = [
         text: "Castling, en passant and pawn promotion work exactly as they do over a real board.",
     },
     {
-        title: "Click or drag",
-        text: "Pick up a piece any way you like. Small markers show every square it is allowed to reach.",
+        title: "A computer opponent",
+        text: "No one to play with? Take on the built-in AI at Easy, Medium or Hard, as White or Black.",
     },
     {
         title: "A written scoresheet",
@@ -90,18 +90,18 @@ function Home() {
             {/* ---------- HERO ---------- */}
             <section className="hero">
                 <div className="hero-text">
-                    <span className="label">A chess board for two players</span>
+                    <span className="label">Play the computer or a friend</span>
 
                     <h1>
-                        Two players.<br />
+                        Any opponent.<br />
                         One board.<br />
                         <em>No illegal moves.</em>
                     </h1>
 
                     <p>
-                        CheckMate is a chess website for playing a full game with a friend
-                        on the same screen. Every rule is enforced, every move is written
-                        down, and the board tells you when the game is over.
+                        CheckMate is a chess website for playing a full game against the
+                        computer or with a friend on the same screen. Every rule is enforced,
+                        every move is written down, and the board tells you when the game is over.
                     </p>
 
                     <div className="hero-actions">
