@@ -9,12 +9,12 @@
 ========================= */
 
 .hero {
-    padding: 72px 0 88px;
+    padding: 48px 0 64px;
 
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
+    grid-template-columns: 1fr;
     align-items: center;
-    gap: 64px;
+    gap: 56px;
 
     border-bottom: 1px solid var(--line);
 }
@@ -131,7 +131,7 @@
 ========================= */
 
 .section {
-    padding: 88px 0;
+    padding: 64px 0;
     border-bottom: 1px solid var(--line);
 }
 
@@ -152,7 +152,7 @@
     list-style: none;
 
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     column-gap: 64px;
 }
 
@@ -189,8 +189,8 @@
 
 .notation {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 64px;
+    grid-template-columns: 1fr;
+    gap: 32px;
     align-items: start;
 }
 
@@ -266,25 +266,26 @@
 
 /* =========================
    RESPONSIVE
+   Mobile-first: one column by default, two columns from 901px wide
 ========================= */
 
-@media (max-width: 900px) {
+@media (min-width: 901px) {
     .hero {
-        grid-template-columns: 1fr;
-        gap: 56px;
-        padding: 48px 0 64px;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 64px;
+        padding: 72px 0 88px;
     }
 
     .feature-list,
     .notation {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
     }
 
     .notation {
-        gap: 32px;
+        gap: 64px;
     }
 
     .section {
-        padding: 64px 0;
+        padding: 88px 0;
     }
 }

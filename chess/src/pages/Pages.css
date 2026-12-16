@@ -50,7 +50,7 @@
 
 .piece-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     column-gap: 48px;
 }
 
@@ -147,7 +147,7 @@
 
 .team-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 24px;
 }
 
@@ -183,8 +183,8 @@
 
 .spec-list div {
     display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 16px;
+    grid-template-columns: 1fr;
+    gap: 4px;
 
     padding: 18px 0;
     border-bottom: 1px dashed var(--line);
@@ -236,14 +236,18 @@
    RESPONSIVE
 ========================= */
 
-@media (max-width: 760px) {
-    .piece-grid,
+/* Mobile-first: single column by default, wider layouts from 761px */
+@media (min-width: 761px) {
+    .piece-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
     .team-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
     }
 
     .spec-list div {
-        grid-template-columns: 1fr;
-        gap: 4px;
+        grid-template-columns: 220px 1fr;
+        gap: 16px;
     }
 }

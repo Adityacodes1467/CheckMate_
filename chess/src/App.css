@@ -1,19 +1,21 @@
 /* =========================
    PLAY PAGE LAYOUT
-   Board on the left, side panel on the right
+   Mobile-first: board above the side panel on phones and tablets,
+   side by side from 1001px wide (see RESPONSIVE at the bottom)
 ========================= */
 
 .play-page {
-    --board-size: min(90vw, calc(100vh - 210px), 660px);
+    --board-size: min(calc(100vw - 64px), 620px);
 
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 32px 24px 0;
+    padding: 20px 12px 0;
 
     display: flex;
+    flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
-    gap: 40px;
+    align-items: center;
+    gap: 28px;
 }
 
 .board-column {
@@ -25,7 +27,7 @@
 }
 
 .side-panel {
-    width: 340px;
+    width: calc(var(--board-size) + 28px);
 
     display: flex;
     flex-direction: column;
@@ -85,6 +87,45 @@
     transform: rotate(45deg);
 
     animation: blink 1.4s ease-in-out infinite;
+}
+
+/* Chess clock, pushed to the right end of the player bar */
+.player-clock {
+    margin-left: auto;
+    min-width: 86px;
+    padding: 4px 10px;
+
+    border: 1px solid var(--line);
+    background: var(--ink-2);
+    color: var(--muted);
+
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.player-clock.running {
+    border-color: var(--brass);
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.player-clock.low {
+    color: var(--rust);
+}
+
+.player-clock.running.low {
+    background: var(--rust);
+    border-color: var(--rust);
+    color: var(--paper);
+}
+
+.player-clock.flagged {
+    background: var(--rust);
+    border-color: var(--rust);
+    color: var(--paper);
 }
 
 @keyframes blink {
@@ -256,21 +297,6 @@
 }
 
 /* =========================
-   CHESS PIECES
-========================= */
-
-.chess-piece {
-    width: 84%;
-    height: 84%;
-
-    object-fit: contain;
-    display: block;
-
-    pointer-events: none;
-    filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.25));
-}
-
-/* =========================
    GAME STATUS
 ========================= */
 
@@ -332,21 +358,87 @@
 }
 
 /* =========================
+   GAME SETUP (opponent / colour / level)
+========================= */
+
+.game-setup {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.setup-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.setup-label {
+    width: 72px;
+    flex-shrink: 0;
+
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.setup-options {
+    flex: 1;
+    display: flex;
+    border: 1px solid var(--line);
+}
+
+.setup-options button {
+    flex: 1;
+    padding: 8px 2px;
+
+    border: none;
+    background: transparent;
+    color: var(--muted);
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.setup-options button + button {
+    border-left: 1px solid var(--line);
+}
+
+.setup-options button:hover {
+    color: var(--paper);
+}
+
+.setup-options button.active {
+    background: var(--brass-soft);
+    color: var(--brass);
+}
+
+/* =========================
    BOARD CONTROLS
 ========================= */
 
+/* Two rows of three buttons; the 1px gaps show the line colour as dividers */
 .board-controls {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
 
     border: 1px solid var(--line);
+    background: var(--line);
 }
 
 .board-controls button {
     padding: 12px 8px;
 
     border: none;
-    background: transparent;
+    background: var(--ink);
     color: var(--paper);
 
     font-family: var(--font-mono);
@@ -356,10 +448,6 @@
 
     cursor: pointer;
     transition: background 0.2s, color 0.2s;
-}
-
-.board-controls button + button {
-    border-left: 1px solid var(--line);
 }
 
 .board-controls button:hover:not(:disabled) {
@@ -575,6 +663,7 @@
 
 .modal-actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
     margin-top: 22px;
@@ -601,6 +690,64 @@
 .modal-btn:hover {
     background: var(--ink);
     color: var(--paper);
+}
+
+/* =========================
+   PGN IMPORT / EXPORT
+========================= */
+
+.modal.modal-wide {
+    width: min(100%, 560px);
+}
+
+.pgn-text {
+    width: 100%;
+    height: 220px;
+    margin-top: 8px;
+    padding: 12px;
+
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    background: #fbf7ee;
+    color: var(--ink);
+
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.pgn-file {
+    display: inline-block;
+    margin-top: 10px;
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8a6a2c;
+    text-decoration: underline;
+
+    cursor: pointer;
+}
+
+/* Hide the browser's file input; the label text opens it */
+.pgn-file input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.pgn-file:focus-within {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+}
+
+.modal p.pgn-error {
+    margin: 10px 0 0;
+    color: var(--rust);
+    font-size: 14px;
 }
 
 .promotion-choices {
@@ -645,17 +792,24 @@
    RESPONSIVE
 ========================= */
 
-@media (max-width: 1000px) {
-    .play-page {
-        --board-size: min(calc(100vw - 64px), 620px);
+/* Keyboard focus ring for board squares (they can be reached with Tab) */
+.square:focus-visible {
+    outline: 3px solid var(--brass);
+    outline-offset: -3px;
+    z-index: 1;
+}
 
-        flex-direction: column;
-        align-items: center;
-        padding: 20px 12px 0;
-        gap: 28px;
+@media (min-width: 1001px) {
+    .play-page {
+        --board-size: min(90vw, calc(100vh - 210px), 660px);
+
+        flex-direction: row;
+        align-items: flex-start;
+        padding: 32px 24px 0;
+        gap: 40px;
     }
 
     .side-panel {
-        width: calc(var(--board-size) + 28px);
+        width: 340px;
     }
 }
