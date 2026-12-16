@@ -1,0 +1,16 @@
+/* =========================
+   CHESS PIECES
+   Kept with the Piece component (not in App.css) because Piece is also used
+   on the Home page, which loads before the lazy-loaded Play page's styles.
+========================= */
+
+.chess-piece {
+    width: 84%;
+    height: 84%;
+
+    object-fit: contain;
+    display: block;
+
+    pointer-events: none;
+    filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.25));
+}

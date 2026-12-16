@@ -1,3 +1,5 @@
+import "./Piece.css";
+
 function Piece({ piece }) {
 
     if (!piece) {

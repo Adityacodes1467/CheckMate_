@@ -1,3 +1,4 @@
+import { memo } from "react";
 import Square from "./Square";
 import { toSquare } from "../utils/chessHelpers";
 
@@ -27,7 +28,7 @@ function ChessBoard({
                 {ranks.map((rank) => <span key={rank}>{rank}</span>)}
             </div>
 
-            <div className="chess-board">
+            <div className="chess-board" role="group" aria-label="Chess board">
 
                 {Array.from({ length: 8 }, (_, displayY) => {
 
@@ -55,13 +56,13 @@ function ChessBoard({
                                     x={x}
                                     y={y}
                                     isSelected={
-                                        selected &&
+                                        Boolean(selected) &&
                                         selected.x === x &&
                                         selected.y === y
                                     }
                                     isLegalTarget={legalTargets.has(square)}
                                     isLastMove={
-                                        lastMove &&
+                                        Boolean(lastMove) &&
                                         (lastMove.from === square || lastMove.to === square)
                                     }
                                     isInCheck={checkSquare === square}
@@ -85,4 +86,7 @@ function ChessBoard({
     );
 }
 
-export default ChessBoard;
+// React.memo skips re-rendering the board when its props are unchanged.
+// Play re-renders 10x a second while the clock runs, but board, legalTargets
+// and the handlers are memoised there, so the board isn't redrawn each tick.
+export default memo(ChessBoard);
