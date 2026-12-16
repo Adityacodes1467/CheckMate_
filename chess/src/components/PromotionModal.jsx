@@ -1,18 +1,28 @@
+import { useId } from "react";
 import { PIECE_NAMES } from "../utils/chessHelpers";
+import { useEscapeKey } from "../hooks/useEscapeKey";
 
 // Shown when a pawn reaches the last rank. The player picks the new piece.
 function PromotionModal({ color, onSelect, onCancel }) {
 
     const choices = ["q", "r", "b", "n"];
+    const titleId = useId();
+    useEscapeKey(onCancel);
 
     return (
         <div className="modal-backdrop" onClick={onCancel}>
 
-            <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <div
+                className="modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby={titleId}
+                onClick={(e) => e.stopPropagation()}
+            >
 
                 <span className="modal-label">Promotion</span>
 
-                <h2>Choose a new piece</h2>
+                <h2 id={titleId}>Choose a new piece</h2>
 
                 <div className="promotion-choices">
                     {choices.map((type) => (
