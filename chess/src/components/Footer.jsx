@@ -12,11 +12,11 @@ function Footer() {
                     “Every chess master was once a beginner.”
                 </p>
 
-                <nav className="footer-links">
+                <nav className="footer-links" aria-label="Footer">
                     <Link to="/">Home</Link>
                     <Link to="/play">Play</Link>
-                    <Link to="/dashboard">Dashboard</Link>
                     <Link to="/how-to-play">Rules</Link>
+                    <Link to="/players">Players</Link>
                     <Link to="/about">About</Link>
                 </nav>
 

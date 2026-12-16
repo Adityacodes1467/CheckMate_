@@ -1,4 +1,5 @@
 .navbar {
+    position: relative;                 /* anchors the mobile dropdown */
     border-bottom: 1px solid var(--line);
     background: var(--ink);
 }
@@ -55,12 +56,31 @@
 
 /* =========================
    LINKS
+   Mobile-first: a hidden dropdown opened by the Menu button,
+   shown as a normal row of links from 921px wide
 ========================= */
 
 .nav-links {
+    display: none;
+
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    z-index: 50;
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+
+    padding: 24px;
+
+    background: var(--ink-2);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav-links.open {
     display: flex;
-    align-items: center;
-    gap: 32px;
 }
 
 .nav-link {
@@ -124,8 +144,25 @@
     color: var(--ink);
 }
 
+.nav-auth {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nav-auth:hover,
+.nav-auth.active { border-color: var(--brass); color: var(--brass); }
+
 .menu-toggle {
-    display: none;
+    display: block;
 
     padding: 8px 14px;
 
@@ -143,86 +180,26 @@
 }
 
 /* =========================
-   MOBILE MENU
+   WIDER SCREENS: links in a row, no Menu button
 ========================= */
 
-@media (max-width: 760px) {
-    .navbar {
-        position: relative;
-    }
-
+@media (min-width: 921px) {
     .menu-toggle {
-        display: block;
+        display: none;
     }
 
     .nav-links {
-        display: none;
-
-        position: absolute;
-        top: 72px;
-        left: 0;
-        right: 0;
-        z-index: 50;
-
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
-
-        padding: 24px;
-
-        background: var(--ink-2);
-        border-bottom: 1px solid var(--line);
-    }
-
-    .nav-links.open {
         display: flex;
-    }
-}
 
+        position: static;
 
-/* Shared player profile from Context API */
-.nav-player {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--paper);
-    text-decoration: none;
-    font-size: 12px;
-    max-width: 160px;
-}
+        flex-direction: row;
+        align-items: center;
+        gap: 32px;
 
-.nav-player.active,
-.nav-player:hover {
-    color: var(--brass);
-}
+        padding: 0;
 
-.nav-player-avatar {
-    flex: 0 0 28px;
-    width: 28px;
-    height: 28px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--brass);
-    border-radius: 50%;
-    color: var(--brass);
-    background: var(--brass-soft);
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.nav-player-name {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 100px;
-}
-
-@media (max-width: 760px) {
-    .nav-player {
-        padding-top: 8px;
-    }
-
-    .nav-player-name {
-        max-width: 180px;
+        background: none;
+        border-bottom: none;
     }
 }
