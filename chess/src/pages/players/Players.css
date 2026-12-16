@@ -1,0 +1,284 @@
+/* =========================
+   PLAYERS PAGES (Lichess API)
+   Mobile-first: base styles are for phones, min-width queries widen them.
+========================= */
+
+.players-heading {
+    margin: 0 0 18px;
+    font-size: 28px;
+}
+
+/* ---------- Search form ---------- */
+
+.player-search {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin-bottom: 40px;
+}
+
+.player-search label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.player-search-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.player-search input {
+    padding: 12px 14px;
+
+    border: 1.5px solid var(--line);
+    border-radius: 3px;
+    background: var(--ink-2);
+    color: var(--paper);
+
+    font-family: var(--font-body);
+    font-size: 16px;                    /* 16px+ stops iPhones zooming into the field */
+}
+
+.player-search input:focus {
+    outline: none;
+    border-color: var(--brass);
+}
+
+.player-search input[aria-invalid="true"] {
+    border-color: var(--rust);
+}
+
+.field-error {
+    margin: 0;
+    color: var(--rust);
+    font-size: 14px;
+}
+
+/* ---------- Speed tabs ---------- */
+
+.speed-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+
+    margin-bottom: 24px;
+
+    border: 1px solid var(--line);
+    background: var(--line);
+}
+
+.speed-tabs button {
+    padding: 12px 8px;
+
+    border: none;
+    background: var(--ink);
+    color: var(--muted);
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    cursor: pointer;
+}
+
+.speed-tabs button:hover {
+    color: var(--paper);
+}
+
+.speed-tabs button[aria-pressed="true"] {
+    background: var(--brass-soft);
+    color: var(--brass);
+}
+
+/* ---------- Leaderboard table ---------- */
+
+.leaderboard {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.leaderboard caption {
+    margin-bottom: 12px;
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--muted);
+}
+
+.leaderboard th,
+.leaderboard td {
+    padding: 12px 6px;
+    border-bottom: 1px dashed var(--line);
+    text-align: left;
+}
+
+.leaderboard th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.leaderboard .num {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.leaderboard .rank {
+    width: 2.5em;
+    color: var(--muted);
+    font-family: var(--font-mono);
+}
+
+.leaderboard a {
+    color: var(--paper);
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-word;
+}
+
+.leaderboard a:hover {
+    color: var(--brass);
+}
+
+.progress.up {
+    color: #8fbf7f;
+}
+
+.progress.down {
+    color: var(--rust);
+}
+
+.player-title {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 1px 5px;
+
+    border: 1px solid var(--brass);
+    color: var(--brass);
+
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-decoration: none;
+    vertical-align: middle;
+}
+
+/* ---------- Profile ---------- */
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--brass);
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.profile {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.profile-head h2 {
+    margin: 0 0 8px;
+    font-size: clamp(32px, 6vw, 48px);
+    word-break: break-word;
+}
+
+.profile-meta {
+    margin: 0 0 16px;
+    color: var(--muted);
+}
+
+.profile-bio {
+    margin: 0 0 20px;
+    line-height: 1.6;
+}
+
+.rating-grid,
+.record-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 0;
+}
+
+.rating-card,
+.record-grid div {
+    padding: 16px;
+    border: 1px solid var(--line);
+    background: var(--ink-2);
+}
+
+.rating-grid dt,
+.record-grid dt {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.rating-grid dd,
+.record-grid dd {
+    margin: 6px 0 0;
+    font-family: var(--font-display);
+    font-size: 28px;
+}
+
+.rating-grid dd strong {
+    display: block;
+    font-weight: 600;
+}
+
+.rating-grid dd span,
+.record-grid dd span {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 600px) {
+    .player-search-row {
+        flex-direction: row;
+    }
+
+    .player-search input {
+        flex: 1;
+    }
+
+    .speed-tabs {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .leaderboard th,
+    .leaderboard td {
+        padding: 14px 12px;
+    }
+
+    .rating-grid,
+    .record-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
