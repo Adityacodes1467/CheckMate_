@@ -5,7 +5,30 @@
 //   y = row    0-7 (top to bottom, ranks 8-1)
 // chess.js uses algebraic square names like "e2" or "e4".
 
+import { Chess, DEFAULT_POSITION } from "chess.js";
+
 const FILES = "abcdefgh";
+
+// FEN of the normal starting position
+export const START_FEN = DEFAULT_POSITION;
+
+// Rebuild the engine position by replaying every move from `startFen`.
+// The move history is our single source of truth: board, turn, captures
+// and game status are all derived from it, so they can never go out of sync.
+export function buildGame(history, startFen = START_FEN) {
+    const game = new Chess(startFen);
+
+    for (const move of history) {
+        game.move({ from: move.from, to: move.to, promotion: move.promotion });
+    }
+
+    return game;
+}
+
+// Side to move ("w" / "b") in a FEN string
+export function fenTurn(fen) {
+    return fen.split(" ")[1];
+}
 
 // chess.js piece letters -> our piece names (used in /pieces/<name>-<color>.svg)
 export const PIECE_NAMES = {
@@ -23,14 +46,6 @@ const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 // (x, y) -> "e4"
 export function toSquare(x, y) {
     return `${FILES[x]}${8 - y}`;
-}
-
-// "e4" -> { x, y }
-export function toCoords(square) {
-    return {
-        x: FILES.indexOf(square[0]),
-        y: 8 - Number(square[1]),
-    };
 }
 
 // chess.js type + color ("n", "w") -> our identifier ("knight-w")

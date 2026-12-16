@@ -9,6 +9,7 @@ import PromotionModal from "../components/PromotionModal";
 import GameOverModal from "../components/GameOverModal";
 import PlayerBar from "../components/PlayerBar";
 import {
+    START_FEN,
     toSquare,
     boardFromGame,
     findCheckedKing,
@@ -258,7 +259,7 @@ function Play() {
                     canUndo={history.length > 0}
                 />
 
-                <MoveHistory moveHistory={history} />
+                <MoveHistory moveHistory={history} startFen={START_FEN} />
 
                 <CapturedPieces
                     capturedWhite={capturedWhite}
