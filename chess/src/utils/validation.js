@@ -21,3 +21,19 @@ export function validateUsername(value) {
     }
     return "";
 }
+
+// The player's own name, entered on the Login page and editable on the Dashboard
+export function validateDisplayName(value) {
+    const name = value.trim();
+
+    if (!name) {
+        return "Please enter a display name.";
+    }
+    if (name.length < 2) {
+        return "Display name must contain at least 2 characters.";
+    }
+    if (name.length > 30) {
+        return "Display name must be 30 characters or fewer.";
+    }
+    return "";
+}

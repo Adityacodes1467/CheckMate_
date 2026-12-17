@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { usePlayer } from "../context/PlayerContext";
 import { signOutUser } from "../store/authSlice";
 import "./Navbar.css";
 
@@ -16,9 +17,17 @@ function Navbar() {
     // Controls the dropdown menu on small screens
     const [menuOpen, setMenuOpen] = useState(false);
     const user = useSelector((state) => state.auth.user);
+    const { resetProfile } = usePlayer();
     const dispatch = useDispatch();
 
     const closeMenu = () => setMenuOpen(false);
+
+    function handleSignOut() {
+        dispatch(signOutUser());
+        // Otherwise the Dashboard would keep showing the previous player's name
+        resetProfile();
+        closeMenu();
+    }
 
     return (
         <header className="navbar">
@@ -60,7 +69,7 @@ function Navbar() {
                         Play <span className="arrow">→</span>
                     </NavLink>
                     {user ? (
-                        <button className="nav-auth" onClick={() => { dispatch(signOutUser()); closeMenu(); }}>Sign out</button>
+                        <button className="nav-auth" onClick={handleSignOut}>Sign out</button>
                     ) : (
                         <NavLink to="/login" className="nav-auth" onClick={closeMenu}>Sign in</NavLink>
                     )}

@@ -2,21 +2,18 @@ import { useEffect, useState } from "react";
 import FormField from "../components/FormField";
 import { usePlayer } from "../context/PlayerContext";
 import useDashboardStore from "../store/dashboardStore";
+import { validateDisplayName } from "../utils/validation";
 import "./Dashboard.css";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validateProfile(values) {
   const errors = {};
-  const name = values.displayName.trim();
+  const nameError = validateDisplayName(values.displayName);
   const email = values.email.trim();
 
-  if (!name) {
-    errors.displayName = "Please enter a display name.";
-  } else if (name.length < 2) {
-    errors.displayName = "Display name must contain at least 2 characters.";
-  } else if (name.length > 30) {
-    errors.displayName = "Display name must be 30 characters or fewer.";
+  if (nameError) {
+    errors.displayName = nameError;
   }
 
   if (!email) {

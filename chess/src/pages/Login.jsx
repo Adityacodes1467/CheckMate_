@@ -1,24 +1,33 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
+import { usePlayer } from "../context/PlayerContext";
 import { registerNewUser, signInUser } from "../store/authSlice";
+import { validateDisplayName } from "../utils/validation";
 import "./Login.css";
 
 function Login() {
     const [isRegistering, setIsRegistering] = useState(false);
+    const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const status = useSelector((state) => state.auth.status);
+    const { updateProfile } = usePlayer();
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
     async function handleSubmit(event) {
         event.preventDefault();
-        setError("");
+        const nameError = validateDisplayName(name);
+        setError(nameError);
+        if (nameError) return;
+
         try {
             if (isRegistering) await dispatch(registerNewUser({ email, password })).unwrap();
             else await dispatch(signInUser({ email, password })).unwrap();
+            // The Dashboard reads the name from this shared profile
+            updateProfile({ displayName: name, email });
             navigate("/");
         } catch (authError) {
             setError(typeof authError === "string" ? authError : "Could not sign in. Please try again.");
@@ -33,6 +42,9 @@ function Login() {
                 <p className="auth-intro">{isRegistering ? "Create an account to keep your place at the board." : "Sign in and get back to your next game."}</p>
 
                 <form className="auth-form" onSubmit={handleSubmit}>
+                    <label htmlFor="auth-name">Name</label>
+                    <input id="auth-name" type="text" autoComplete="name" maxLength={30} required value={name} onChange={(event) => setName(event.target.value)} />
+
                     <label htmlFor="auth-email">Email</label>
                     <input id="auth-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} />
 

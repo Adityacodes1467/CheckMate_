@@ -1,4 +1,4 @@
-import { validateUsername } from "./validation";
+import { validateDisplayName, validateUsername } from "./validation";
 
 describe("validateUsername", () => {
     test.each([
@@ -14,5 +14,19 @@ describe("validateUsername", () => {
 
     test.each(["DrNykterstein", "magnus_99", "a-b", "  spaced  "])("%p is accepted", (input) => {
         expect(validateUsername(input)).toBe("");
+    });
+});
+
+describe("validateDisplayName", () => {
+    test.each([
+        ["   ", "Please enter a display name."],
+        ["a", "Display name must contain at least 2 characters."],
+        ["x".repeat(31), "Display name must be 30 characters or fewer."],
+    ])("%p is rejected", (input, message) => {
+        expect(validateDisplayName(input)).toBe(message);
+    });
+
+    test("names with spaces are accepted", () => {
+        expect(validateDisplayName("Asha Rao")).toBe("");
     });
 });

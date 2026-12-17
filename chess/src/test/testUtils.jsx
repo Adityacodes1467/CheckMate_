@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { Provider } from "react-redux";
 import { store } from "../store/store";
 import GameSettingsProvider from "../context/GameSettingsProvider";
+import { PlayerProvider } from "../context/PlayerContext";
 
 // Render with the same providers as main.jsx, but with an in-memory router
 // so a test can start at any URL, e.g. route: "/players/magnus".
@@ -11,7 +12,9 @@ export function renderWithProviders(ui, { route = "/" } = {}) {
     return render(
         <Provider store={store}>
             <MemoryRouter initialEntries={[route]}>
-                <GameSettingsProvider>{ui}</GameSettingsProvider>
+                <PlayerProvider>
+                    <GameSettingsProvider>{ui}</GameSettingsProvider>
+                </PlayerProvider>
             </MemoryRouter>
         </Provider>
     );
